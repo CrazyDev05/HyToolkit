@@ -128,7 +128,7 @@ class HytaleManifest {
         assert(subPlugin || _group?.contains(':') ?: false) { "Invalid group: $_group" }
         assert(name == null || name!!.isNotBlank() || name!!.contains(':')) { "Invalid name: $name" }
         assert(subPlugin || _version?.matches(SEMVER) ?: false) { "Invalid version: $_version" }
-        if (serverVersion == null) serverVersion = ">=$depVersion"
+        if (serverVersion == null) serverVersion = depVersion
         for (name in dependencies.keys)
             assert(name.count { it == ':' } == 1) { "Invalid dependency name: $name" }
         for (name in optionalDependencies.keys)
